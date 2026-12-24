@@ -6,4 +6,4 @@
 - 모든 체크와 입력은 브라우저 `localStorage`에만 저장됩니다. 서버로 전송되는 데이터는 없습니다.
 - JSON 백업 / 복원, 홈 화면 추가(PWA) 지원.
 
-Open: https://peterleedesign.github.io/-routine-2027/
+Open: https://peterleedesign.github.io/routine-2027/
