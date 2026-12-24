@@ -1,5 +1,5 @@
 /* 2027 Q1 routine checklist — network-first, offline fallback */
-const CACHE = 'routine-2027-v1';
+const CACHE = 'routine-2027-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
