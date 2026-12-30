@@ -366,6 +366,65 @@
   .toast{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(84px + var(--safe-bottom)); z-index:95; background:var(--navy); color:#fff; font-size:11.5px; font-weight:700; padding:9px 14px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.25); opacity:0; transition:opacity .2s; pointer-events:none; max-width:88%; text-align:center; }
   .toast.show{ opacity:1; }
 
+  /* ---------- v3 : 누적 Day N + 선택형 보너스 메뉴 (A~D) ---------- */
+  .head-right{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+  .day-chip{ background:var(--gold); color:var(--navy2); font-size:12px; font-weight:800; border-radius:999px; padding:6px 10px; white-space:nowrap; letter-spacing:.2px; font-variant-numeric:tabular-nums; }
+  .hero-dayline{ display:inline-block; margin-left:4px; background:var(--gold-l); color:var(--gold-d); font-weight:800; border-radius:6px; padding:0 5px 1px; font-size:9.5px; letter-spacing:.2px; vertical-align:1px; }
+  @media (max-width:370px){
+    .brand h1{ font-size:16px; }
+    .date-chip{ font-size:11.5px; padding:5px 8px; }
+    .day-chip{ font-size:11px; padding:5px 8px; }
+  }
+
+  .wo-bonus{ background:var(--cream2); border-top:1px dashed var(--line); padding:10px 12px 11px; }
+  .wo-bonus-head{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
+  .wo-bonus-title{ font-size:12px; font-weight:800; color:var(--navy); }
+  .wo-bonus-sub{ font-size:10px; color:var(--mute); font-weight:600; }
+  .wo-bonus-list{ display:flex; flex-direction:column; gap:6px; }
+  .wo-bonus-ex{ display:flex; align-items:center; gap:9px; width:100%; border:1.5px dashed var(--gold-d); background:#fff; border-radius:11px; text-align:left; padding:8px 10px; min-height:50px; }
+  .wo-bonus-ex .wo-box{ flex:0 0 28px; width:28px; height:28px; border-radius:8px; border:1.8px dashed #C8A45D; background:#fff; display:flex; align-items:center; justify-content:center; }
+  .wo-bonus-ex .wo-box svg{ width:16px; height:16px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:0; }
+  .wo-bonus-ex.is-checked{ background:var(--cream2); }
+  .wo-bonus-ex.is-checked .wo-box{ background:var(--gold-d); border-color:var(--gold-d); border-style:solid; }
+  .wo-bonus-ex.is-checked .wo-box svg{ opacity:1; }
+  .wo-bonus-ex.is-checked .wo-ex-name{ text-decoration:line-through; text-decoration-color:rgba(169,133,65,.5); }
+  .wo-bonus-ex.is-checked .wo-ex-main{ opacity:.6; }
+  .opt-badge{ display:inline-block; font-size:9px; font-weight:800; color:#fff; background:var(--gold-d); border-radius:5px; padding:1px 5px 2px; margin-right:4px; vertical-align:1px; letter-spacing:.2px; }
+  .wo-bonus-none{ font-size:10.5px; color:var(--mute); line-height:1.5; }
+
+  .bonus-card{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-bottom:12px; }
+  .bc-head{ padding:12px 14px 11px; background:var(--cream2); border-bottom:1px solid var(--line-l); }
+  .bc-head h3{ font-size:15.5px; color:var(--navy); letter-spacing:-.3px; line-height:1.3; font-weight:800; }
+  .bc-lead{ font-size:11px; color:var(--mute); line-height:1.55; margin-top:4px; }
+  .bc-lead b{ color:var(--teal); }
+  .bc-grid{ display:grid; grid-template-columns:1fr; gap:7px; padding:10px 12px 4px; }
+  @media (min-width:620px){ .bc-grid{ grid-template-columns:1fr 1fr; } }
+  .bc-item{ border:1px solid var(--line); border-radius:12px; padding:8px 10px 9px; background:var(--cream2); }
+  .bc-item .bc-top{ display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-bottom:2px; }
+  .bc-item .bc-key{ flex:0 0 auto; width:20px; height:20px; border-radius:50%; background:var(--navy); color:#fff; font-size:11px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; font-family:Georgia,'Times New Roman',serif; }
+  .bc-item .bc-name{ font-size:12.5px; font-weight:800; color:var(--navy); }
+  .bc-item .bc-when{ font-size:9.5px; font-weight:700; color:var(--gold-d); background:var(--gold-l); border-radius:5px; padding:1px 5px; white-space:nowrap; }
+  .bc-dose{ font-size:11.5px; font-weight:800; color:var(--teal); }
+  .bc-dose small{ font-weight:600; color:var(--mute); font-size:10px; }
+  .bc-hint{ font-size:10.5px; color:var(--mute); line-height:1.5; margin-top:2px; }
+  .bc-hint b{ color:var(--navy); }
+  .bc-item.c-alt{ border-color:var(--teal); background:var(--teal-l); }
+  .bc-item.c-alt .bc-key{ background:var(--teal); }
+  .bc-guide{ margin:8px 12px 2px; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .bc-guide-hd{ background:var(--navy); color:#fff; font-size:11px; font-weight:800; padding:6px 10px; letter-spacing:.2px; }
+  .bc-guide-row{ display:flex; gap:8px; padding:6px 10px; font-size:11px; line-height:1.5; border-top:1px solid var(--line-l); background:#fff; }
+  .bc-guide-row:first-of-type{ border-top:none; }
+  .bc-guide-state{ flex:0 0 100px; font-weight:800; color:var(--navy); }
+  .bc-guide-pick{ flex:1; min-width:0; color:var(--ink); }
+  .bc-guide-pick b{ color:var(--teal); }
+  .bc-omit{ margin:8px 12px 12px; font-size:10.5px; color:var(--mute); line-height:1.55; }
+  .bc-omit summary{ cursor:pointer; font-weight:700; color:var(--navy); list-style:none; }
+  .bc-omit summary::-webkit-details-marker{ display:none; }
+  .bc-omit summary::before{ content:"▸ "; color:var(--gold-d); }
+  .bc-omit[open] summary::before{ content:"▾ "; }
+  .bc-omit p{ margin:5px 0 0; padding:7px 9px; background:var(--cream); border-radius:9px; }
+  .bc-omit b{ color:var(--red); }
+
   @media (min-width:900px){
     .topbar-inner, .tabs-inner, main{ max-width:960px; }
     #weekCards{ display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
@@ -382,7 +441,10 @@
         <div class="eyebrow">2027 Q1 · MOBILE CHECKLIST</div>
         <h1>한눈에 루틴 <span>체크</span></h1>
       </div>
-      <div class="date-chip" id="headerDate">12.25 금</div>
+      <div class="head-right">
+        <span class="day-chip" id="headerDay" title="2027-01-01 = Day 1 · 누적 일수(스트릭 아님)">D-2</span>
+        <div class="date-chip" id="headerDate">12.25 금</div>
+      </div>
     </div>
   </header>
   <nav class="tabs" role="tablist" aria-label="체크리스트 탭">
@@ -410,7 +472,7 @@
     <div class="hero-card">
       <div class="hero-top">
         <div>
-          <div class="hero-eyebrow">TODAY · <span id="todayDateLabel"></span></div>
+          <div class="hero-eyebrow">TODAY · <span id="todayDateLabel"></span><span class="hero-dayline" id="todayDayLabel">D-2</span></div>
           <div class="hero-title">오늘의 루틴</div>
         </div>
         <button type="button" class="btn-ghost" id="btnResetToday">오늘 초기화</button>
@@ -442,7 +504,8 @@
 
     <div class="note-card">
       <b>핵심은 시각이 아니라 간격</b> — ① 기상 후 1시간 안에 1끼 ② 끼니 사이 4~5시간 ③ 취침 2~3시간 전 마지막 식사. 기상이 밀리면 칸을 통째로 밀면 된다.<br>
-      2끼만 먹는 날: 1끼 기본 세트 + 2끼 크게(800~900 kcal) + 간식 1회, 단백질 120g↑ · 16:8 단식은 선택(새벽형은 권장하지 않음) · 물 1.8~2.5L.
+      2끼만 먹는 날: 1끼 기본 세트 + 2끼 크게(800~900 kcal) + 간식 1회, 단백질 120g↑ · 16:8 단식은 선택(새벽형은 권장하지 않음) · 물 1.8~2.5L.<br>
+      <b>누적 Day</b> — 2027-01-01 = Day 1 · 12/31까지는 D-1처럼 준비 표시 · <b>스트릭 아님</b>(하루 쉬어도 숫자는 그대로).
     </div>
   </section>
 
@@ -460,6 +523,47 @@
     </div>
 
     <div id="workoutCard"></div>
+
+    <div id="bonusCard" class="bonus-card">
+      <div class="bc-head">
+        <div class="wo-kicker">🎁 선택형 보너스 메뉴 (A~D)</div>
+        <h3>이 중 오늘 되는 것 1~2개만 골라도 충분해요. 0개여도 실패 아님!</h3>
+        <div class="bc-lead">필수가 아닌 <b>선택형 보너스</b>입니다. 요일 카드 아래 <b>선택</b> 뱃지로 붙어 있고, 해 본 날만 눌러 두면 돼요. 보너스 체크는 오늘 진행률(0/11)에 들어가지 않습니다.</div>
+      </div>
+      <div class="bc-grid">
+        <div class="bc-item">
+          <div class="bc-top"><span class="bc-key">A</span><span class="bc-name">L-sit 홀드</span><span class="bc-when">화 PULL · 토 LEGS 2</span></div>
+          <div class="bc-dose">1~3초 × 3세트 <small>(휴식 30~60초)</small></div>
+          <div class="bc-hint">평행바에 몸을 밀어 올려 무릎/다리를 든 채 버티기 · <b>무릎 부하 0</b> · <b>1초만 버텨도 완료</b> · 어깨·손목 찌릿하면 생략</div>
+        </div>
+        <div class="bc-item">
+          <div class="bc-top"><span class="bc-key">B</span><span class="bc-name">파이크 푸쉬업</span><span class="bc-when">월·수 푸쉬업 5세트 뒤</span></div>
+          <div class="bc-dose">2세트 × 6~8회 <small>(휴식 60초)</small></div>
+          <div class="bc-hint">엉덩이를 높인 '거꾸로 V' 자세로 어깨 수직 프레스 · <b>어깨·손목 찌릿하면 바로 생략</b> · 6회가 힘들면 4~5회 OK · <b>금 MAX 날 제외</b></div>
+        </div>
+        <div class="bc-item c-alt">
+          <div class="bc-top"><span class="bc-key">C</span><span class="bc-name">피부 나쁜 날 · 컨디션 저조일 대체 세트</span><span class="bc-when">푸쉬업 미션 대신</span></div>
+          <div class="bc-dose">인클라인 푸쉬업 3×8~15 + 인버티드 로우 2×8~10</div>
+          <div class="bc-hint">화끈거림·두드러기 조짐·수면 부족 날, 월·수·금 푸쉬업 미션 <b>대신</b> · <b>서늘한 방(18~20℃)</b>에서 환기하고 · <b>열감·따가움 오면 즉시 중단</b> → 생존 루틴 또는 "오늘은 쉼"</div>
+        </div>
+        <div class="bc-item">
+          <div class="bc-top"><span class="bc-key">D</span><span class="bc-name">누적 Day 카운터</span><span class="bc-when">머리말 표시</span></div>
+          <div class="bc-dose">Day 1 → Day 365 <small>(1/1 = Day 1)</small></div>
+          <div class="bc-hint">1월 1일부터 지난 일수 + 1 · <b>스트릭 아님</b> — 하루 쉬어도 숫자는 지워지지 않고 그대로 이어짐 · 체중 메모 맨 앞에 한 줄 적어도 OK</div>
+        </div>
+      </div>
+      <div class="bc-guide">
+        <div class="bc-guide-hd">⏱ 오늘 뭐 고를까? — 30초 선택 가이드</div>
+        <div class="bc-guide-row"><span class="bc-guide-state">컨디션 좋고 여력 있음</span><span class="bc-guide-pick"><b>A(화·토)</b> 또는 <b>B(월·수)</b> 중 1개만 — 둘 다 해도 OK</span></div>
+        <div class="bc-guide-row"><span class="bc-guide-state">어깨·손목 찌릿 · 피곤</span><span class="bc-guide-pick"><b>B 생략</b> (A도 어깨 아프면 생략) — 없는 셈 치고 넘어감</span></div>
+        <div class="bc-guide-row"><span class="bc-guide-state">피부·수면 나쁨</span><span class="bc-guide-pick"><b>C 대체 세트</b>로 낮춰서 진행 (푸쉬업 표 숫자는 그대로 다음 운동일로)</span></div>
+        <div class="bc-guide-row"><span class="bc-guide-state">10분도 빠듯</span><span class="bc-guide-pick"><b>D만 적고 끝</b> (생존 루틴 또는 휴식) — 보너스 0개 OK</span></div>
+      </div>
+      <details class="bc-omit">
+        <summary>이번 플랜에서 뺀 것 (혼동 방지)</summary>
+        <p>무릎 부담 <b>스쿼트 3종</b>(맨몸·불가리안·피스톤 스쿼트) · <b>폭발적 풀업</b>(체온 급상승) · <b>머슬업 · 프론트레버</b>(장기 스킬) — 발 올린 푸쉬업은 보류. 자세한 이유는 플랜 문서 2.7절.</p>
+      </details>
+    </div>
 
     <div class="knee-band">
       <span class="lbl">🚫 무릎 금지</span>
@@ -603,7 +707,7 @@
       <button type="button" class="util-btn" id="btnInstall">📱 홈 화면에 추가</button>
     </div>
     <input type="file" id="fileRestore" accept="application/json,.json" hidden>
-    <div class="util-ver">2027 Q1 한눈에 루틴 체크리스트 · v2.0 · 오프라인 저장</div>
+    <div class="util-ver">2027 Q1 한눈에 루틴 체크리스트 · v3.0 · Day N · 선택 보너스 A~D · 오프라인 저장</div>
   </footer>
 </main>
 
@@ -659,7 +763,8 @@
         { name:'밴드 페이스풀', dose:'2 × 15' },
         { name:'치닝디핑 딥스', dose:'2 × 8~10', hint:'여력 있을 때만' }
       ],
-      ctag:'손목', ccls:'wr', caution:'푸쉬업바 평행 그립 · 팔꿈치 45° · 가슴이 바 손잡이에 닿게' },
+      ctag:'손목', ccls:'wr', caution:'푸쉬업바 평행 그립 · 팔꿈치 45° · 가슴이 바 손잡이에 닿게',
+      bonus:[ { id:'B', name:'파이크 푸쉬업', dose:'2세트 × 6~8회', hint:'푸쉬업 5세트 다 마친 뒤 · 어깨·손목 찌릿하면 생략' } ] },
     tue: { label:'화', kicker:'PULL + 코어', badge:'pull', icon:'💪', title:'PULL + 코어', time:'35~45분',
       exercises:[
         { name:'풀업 / 친업', dose:'4세트 × 4~8', hint:'밴드 어시스트 · 네거티브 OK' },
@@ -668,13 +773,15 @@
         { name:'덤벨 해머컬 → 바이셉스 컬', dose:'2 × 12' },
         { name:'AB 롤러', dose:'3 × 8~12', hint:'또는 플랭크 3 × 40초' }
       ],
-      ctag:'허리', ccls:'co', caution:'AB 롤러는 요가매트 두 겹 · 허리 뜨거나 아프면 즉시 중단' },
+      ctag:'허리', ccls:'co', caution:'AB 롤러는 요가매트 두 겹 · 허리 뜨거나 아프면 즉시 중단',
+      bonus:[ { id:'A', name:'L-sit 홀드', dose:'1~3초 × 3세트', hint:'AB 롤러 뒤 · 무릎 부하 0 · 1초만 버텨도 완료' } ] },
     wed: { label:'수', kicker:'PUSH', badge:'push', icon:'🔥', title:'PUSH 미션 2/3', time:'25~30분',
       exercises:[
         { name:'푸쉬업 5세트', dose:'2쪽 6주 표 참고', hint:'여유 있으면 어느 1세트든 +2회 OK' },
         { name:'밴드 트라이셉스 푸시다운', dose:'2 × 15' }
       ],
-      ctag:'손목', ccls:'wr', caution:'어깨너비 그립 · 어깨는 귀에서 멀게 · 코어에 힘 · 엉덩이-허리 일직선' },
+      ctag:'손목', ccls:'wr', caution:'어깨너비 그립 · 어깨는 귀에서 멀게 · 코어에 힘 · 엉덩이-허리 일직선',
+      bonus:[ { id:'B', name:'파이크 푸쉬업', dose:'2세트 × 6~8회', hint:'푸쉬업 5세트 다 마친 뒤 · 어깨·손목 찌릿하면 생략' } ] },
     thu: { label:'목', kicker:'LEGS 1', badge:'legs', icon:'🍑', title:'LEGS 1 — 햄스트링·둔근', time:'35~45분',
       exercises:[
         { name:'덤벨 RDL', dose:'4 × 12~15' },
@@ -684,14 +791,16 @@
         { name:'덤벨 카프레이즈', dose:'3 × 20' },
         { name:'데드버그', dose:'3 × 각 10' }
       ],
-      ctag:'무릎', ccls:'kn', caution:'힙 힌지(엉덩이 뒤로) · 무릎 굽힘 45° 이내 · 3초 천천히 · 통증 시 즉시 중단' },
+      ctag:'무릎', ccls:'kn', caution:'힙 힌지(엉덩이 뒤로) · 무릎 굽힘 45° 이내 · 3초 천천히 · 통증 시 즉시 중단',
+      bonus:[], noBonus:'오늘 연결된 선택 보너스 없음' },
     fri: { label:'금', kicker:'PUSH + MAX', badge:'push', icon:'🔥', title:'PUSH 미션 3/3 + MAX', time:'20~25분',
       exercises:[
         { name:'푸쉬업 5세트', dose:'2쪽 6주 표 참고' },
         { name:'이번 주 MAX 기록', dose:'푸쉬업 100 아코디언 · 6주 체크의 금 MAX 칸에' },
         { name:'밴드 풀 어파트', dose:'2 × 20' }
       ],
-      ctag:'손목', ccls:'wr', caution:'MAX는 정자세 무너지기 직전에 멈춤 · 3분 휴식 후 1세트 전력' },
+      ctag:'손목', ccls:'wr', caution:'MAX는 정자세 무너지기 직전에 멈춤 · 3분 휴식 후 1세트 전력',
+      bonus:[], noBonus:'금요일은 MAX 기록 날 — 파이크 푸쉬업(B) 생략. 피부·컨디션이 나쁘면 아래 C 대체 세트로.' },
     sat: { label:'토', kicker:'LEGS 2', badge:'legs', icon:'🍑', title:'LEGS 2 — 후면사슬 + 코어', time:'35~40분',
       exercises:[
         { name:'원레그 RDL', dose:'3 × 각 10~12' },
@@ -701,14 +810,16 @@
         { name:'덤벨 스윙', dose:'3 × 20' },
         { name:'햄스트링 · 둔근 · 장요근 스트레칭', dose:'마무리' }
       ],
-      ctag:'무릎', ccls:'kn', caution:'스윙은 무릎 말고 엉덩이로 밀기 · 행잉이 어깨·손목 아프면 누워서 레그레이즈' },
+      ctag:'무릎', ccls:'kn', caution:'스윙은 무릎 말고 엉덩이로 밀기 · 행잉이 어깨·손목 아프면 누워서 레그레이즈',
+      bonus:[ { id:'A', name:'L-sit 홀드', dose:'1~3초 × 3세트', hint:'행잉 니 레이즈 뒤 · 무릎 부하 0 · 1초만 버텨도 완료' } ] },
     sun: { label:'일', kicker:'REST', badge:'rest', icon:'🌿', title:'휴식', time:'0~30분',
       exercises:[
         { name:'완전 휴식', dose:'선택: 평지 걷기 30분 · 전신 스트레칭 10분' },
         { name:'7일 평균 체중 계산', dose:'6주 체크의 체중 칸에 기록' },
         { name:'다음 주 블록 확인', dose:'월요일 PUSH 1/3 준비' }
       ],
-      ctag:'점검', ccls:'co', caution:'쉬는 것도 계획의 일부 · 통증·붓기 있으면 하체 휴식' }
+      ctag:'점검', ccls:'co', caution:'쉬는 것도 계획의 일부 · 통증·붓기 있으면 하체 휴식',
+      bonus:[], noBonus:'휴식일 — 선택 보너스 없음. 가볍게 걷기·스트레칭만.' }
   };
 
   var PUSH_WEEKS = [
@@ -795,7 +906,7 @@
   }
 
   function defaultState(){
-    return { v:1, mode:'morning', tab:'today', today:{}, workout:{}, snacks:{}, testMax:'', pushup:{}, grid:{}, openWeek:'W1' };
+    return { v:1, mode:'morning', tab:'today', today:{}, workout:{}, snacks:{}, testMax:'', pushup:{}, grid:{}, bonus:{}, openWeek:'W1' };
   }
   function loadState(){
     try {
@@ -814,6 +925,7 @@
   if (!state.snacks || typeof state.snacks !== 'object') state.snacks = {};
   if (!state.pushup || typeof state.pushup !== 'object') state.pushup = {};
   if (!state.grid || typeof state.grid !== 'object') state.grid = {};
+  if (!state.bonus || typeof state.bonus !== 'object') state.bonus = {};
 
   var selectedWorkoutDay = DAY_KEYS[NOW.getDay()];
   var openWeek = (state.openWeek === null || WEEK_IDS.indexOf(state.openWeek) >= 0) ? state.openWeek : 'W1';
@@ -848,6 +960,18 @@
     return state.workout[k];
   }
 
+  /* 선택 보너스(A/B) 체크 — 기존 state.workout과 분리된 별도 키(state.bonus)에 저장.
+     진행률(0/11)에는 들어가지 않고, 길이가 바뀌어도 기존 체크는 그대로 보존한다. */
+  function bonusChecks(day, dk){
+    var list = (WORKOUTS[day] && WORKOUTS[day].bonus) || [];
+    var k = dk + '|' + day;
+    var old = Array.isArray(state.bonus[k]) ? state.bonus[k] : [];
+    if (old.length !== list.length) {
+      state.bonus[k] = list.map(function(_, i){ return !!old[i]; });
+    }
+    return state.bonus[k];
+  }
+
   function pushupWeek(w){
     if (!state.pushup[w] || typeof state.pushup[w] !== 'object') state.pushup[w] = {};
     var p = state.pushup[w];
@@ -873,10 +997,24 @@
   }
 
   /* ================= header & tabs ================= */
+  /* D. 누적 Day 카운터 — 2027-01-01 = Day 1, 2027-12-31 = Day 365. 스트릭 아님(하루 쉬어도 숫자는 그대로). */
+  function dayNumberLabel(d){
+    var start = new Date(2027, 0, 1);
+    var cur = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var diff = Math.round((cur - start) / 86400000);
+    var n = diff + 1;
+    if (n < 1) return 'D-' + (1 - n);
+    if (n > 365) return 'Day 365+';
+    return 'Day ' + n;
+  }
+
   function updateHeader(){
     var koDays = ['일','월','화','수','목','금','토'];
     $('#headerDate').textContent = (NOW.getMonth() + 1) + '.' + NOW.getDate() + ' ' + koDays[NOW.getDay()];
     $('#todayDateLabel').textContent = NOW.getFullYear() + '년 ' + (NOW.getMonth() + 1) + '월 ' + NOW.getDate() + '일 ' + koDays[NOW.getDay()] + '요일';
+    var dayLbl = dayNumberLabel(NOW);
+    var hd = $('#headerDay'); if (hd) hd.textContent = dayLbl;
+    var td = $('#todayDayLabel'); if (td) td.textContent = dayLbl;
   }
 
   function setTab(name){
@@ -1028,6 +1166,28 @@
       '</button>';
     }).join('');
 
+    var bonus = (w.bonus || []);
+    var bonusHtml;
+    if (bonus.length) {
+      var bChecks = bonusChecks(day, dk);
+      bonusHtml = '<div class="wo-bonus">' +
+        '<div class="wo-bonus-head"><span class="wo-bonus-title">🎁 선택 보너스</span><span class="wo-bonus-sub">필수 아님 · 오늘 되는 것만 · 진행률 미포함</span></div>' +
+        '<div class="wo-bonus-list">' + bonus.map(function(b, i){
+          var bon = !!bChecks[i];
+          return '<button type="button" class="wo-bonus-ex' + (bon ? ' is-checked' : '') + '" data-bonus-idx="' + i + '" role="checkbox" aria-checked="' + (bon ? 'true' : 'false') + '">' +
+            '<span class="wo-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>' +
+            '<span class="wo-ex-main">' +
+              '<span class="wo-ex-name"><span class="opt-badge">선택 ' + escHtml(b.id) + '</span>' + escHtml(b.name) + '</span>' +
+              '<span class="wo-ex-dose">' + escHtml(b.dose) + '</span>' +
+              (b.hint ? '<span class="wo-ex-hint">' + escHtml(b.hint) + '</span>' : '') +
+            '</span>' +
+          '</button>';
+        }).join('') + '</div>' +
+      '</div>';
+    } else {
+      bonusHtml = '<div class="wo-bonus"><div class="wo-bonus-none">🎁 선택 보너스 — ' + escHtml(w.noBonus || '오늘 연결된 선택 보너스 없음') + '</div></div>';
+    }
+
     $('#workoutCard').innerHTML =
       '<div class="wo-card">' +
         '<div class="wo-head">' +
@@ -1041,6 +1201,7 @@
         '</div>' +
         '<div class="wo-list">' + list + '</div>' +
         (w.caution ? '<div class="caution-box"><span class="tag ' + w.ccls + '">' + w.ctag + '</span><span>' + escHtml(w.caution) + '</span></div>' : '') +
+        bonusHtml +
       '</div>';
   }
 
@@ -1052,6 +1213,16 @@
   });
 
   $('#workoutCard').addEventListener('click', function(e){
+    var bbtn = e.target.closest('[data-bonus-idx]');
+    if (bbtn) {
+      var bi = parseInt(bbtn.dataset.bonusIdx, 10);
+      var bdk = dateKey(getWeekDates()[selectedWorkoutDay]);
+      var bchecks = bonusChecks(selectedWorkoutDay, bdk);
+      bchecks[bi] = !bchecks[bi];
+      save();
+      renderWorkoutCard();
+      return;
+    }
     var btn = e.target.closest('[data-wo-idx]');
     if (!btn) return;
     var i = parseInt(btn.dataset.woIdx, 10);
@@ -1543,6 +1714,7 @@
       if (!state.snacks || typeof state.snacks !== 'object') state.snacks = {};
       if (!state.pushup || typeof state.pushup !== 'object') state.pushup = {};
       if (!state.grid || typeof state.grid !== 'object') state.grid = {};
+      if (!state.bonus || typeof state.bonus !== 'object') state.bonus = {};
       openWeek = (state.openWeek === null || WEEK_IDS.indexOf(state.openWeek) >= 0) ? state.openWeek : 'W1';
       saveNow();
       closeModal();
